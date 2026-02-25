@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { motion, useInView, type Variants } from 'framer-motion'
 import mintaLogo from './image.png'
 import mintaSecond from './image copy.png'
 import './App.css'
 
 // ── Fade-up animation helper ──────────────────────────────────────────────────
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 32 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' as const } },
 }
 
 function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
@@ -23,31 +23,6 @@ function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
     >
       {children}
     </motion.div>
-  )
-}
-
-// ── Live ticker bar ───────────────────────────────────────────────────────────
-const tickerItems = [
-  '⬡ New deploy detected: 0x4f2...a3b',
-  '◈ MINTA signal active',
-  '⬡ Liquidity added: $84,200',
-  '◈ Token scan: 3 new contracts',
-  '⬡ Alert: high-velocity mint',
-  '◈ On-chain activity: elevated',
-  '⬡ Monitoring 1,248 contracts',
-  '◈ Phase 2 engine running',
-]
-
-function TickerBar() {
-  const items = [...tickerItems, ...tickerItems]
-  return (
-    <div className="overflow-hidden border-y border-[rgba(0,230,118,0.12)] bg-[#0b101e] py-2.5">
-      <div className="ticker-track gap-12 text-xs font-mono text-[#00e676] opacity-70">
-        {items.map((item, i) => (
-          <span key={i} className="mr-12 shrink-0">{item}</span>
-        ))}
-      </div>
-    </div>
   )
 }
 
