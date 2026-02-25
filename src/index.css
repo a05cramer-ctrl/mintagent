@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --green: #00e676;
+    --green-dim: #00c853;
+    --navy: #0a0e1a;
+    --surface: #0f1523;
+    --border: rgba(0, 230, 118, 0.15);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--navy);
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(0, 230, 118, 0.25);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .scan-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+    animation: scan 4s linear infinite;
+    opacity: 0.4;
+  }
+
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .card-border {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 12px;
+  }
+
+  .glow-text {
+    color: var(--green);
+    text-shadow: 0 0 20px rgba(0, 230, 118, 0.4);
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: #0a0e1a;
+    font-weight: 700;
+    padding: 0.75rem 1.75rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    transition: all 0.2s ease;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .btn-primary:hover {
+    background: #33eb91;
+    transform: translateY(-1px);
+    box-shadow: 0 0 24px rgba(0, 230, 118, 0.4);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--green);
+    font-weight: 600;
+    padding: 0.75rem 1.75rem;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 230, 118, 0.5);
+    cursor: pointer;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    transition: all 0.2s ease;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .btn-outline:hover {
+    background: rgba(0, 230, 118, 0.08);
+    border-color: var(--green);
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes scan {
+  0% { top: 0%; }
+  100% { top: 100%; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.4); opacity: 1; }
+  50% { box-shadow: 0 0 0 6px rgba(0, 230, 118, 0); opacity: 0.7; }
+}
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  animation: ticker-scroll 20s linear infinite;
+  display: flex;
+  white-space: nowrap;
+}
