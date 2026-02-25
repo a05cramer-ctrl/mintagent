@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useCallback } from 'react'
 import { motion, useInView, type Variants } from 'framer-motion'
 import mintaLogo from './image.png'
 import mintaSecond from './image copy.png'
@@ -23,6 +23,32 @@ function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
     >
       {children}
     </motion.div>
+  )
+}
+
+const CA = 'BV6cM842e1gi2ocn9W2N2W3WpEa5GvmLtwTfSt8ypump'
+
+function CopyCA() {
+  const [copied, setCopied] = useState(false)
+  const copy = useCallback(() => {
+    navigator.clipboard.writeText(CA)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }, [])
+  return (
+    <button
+      onClick={copy}
+      className="flex items-center gap-2 card-border px-4 py-2.5 rounded-xl hover:border-[rgba(0,230,118,0.4)] transition-all duration-200 group cursor-pointer"
+    >
+      <span className="text-xs text-slate-500 font-mono">CA:</span>
+      <span className="text-xs font-mono text-slate-300 tracking-wide">
+        {CA.slice(0, 6)}...{CA.slice(-6)}
+      </span>
+      <span className="text-xs font-mono text-[#00e676] opacity-0 group-hover:opacity-100 transition-opacity duration-150">
+        {copied ? '✓ Copied' : 'Copy'}
+      </span>
+      {copied && <span className="text-[#00e676] text-xs">✓</span>}
+    </button>
   )
 }
 
@@ -100,6 +126,10 @@ function Hero() {
 
         <div className="flex items-center gap-2 mb-4">
           <span className="text-xs font-mono text-[#00e676] tracking-widest uppercase">$MINTA — Live</span>
+        </div>
+
+        <div className="mb-6">
+          <CopyCA />
         </div>
 
         <h1 className="text-5xl md:text-7xl font-black text-white tracking-tight leading-none mb-4">
@@ -438,9 +468,12 @@ function Footer() {
           <span className="text-white font-bold">MintAgent</span>
           <span className="text-xs font-mono text-[#00e676] opacity-60">$MINTA</span>
         </div>
-        <p className="text-slate-600 text-sm text-center">
-          © 2025 MintAgent. Not financial advice. Always DYOR.
-        </p>
+        <div className="flex flex-col items-center gap-1">
+          <p className="text-slate-600 text-sm text-center">
+            © 2025 MintAgent. Not financial advice. Always DYOR.
+          </p>
+          <p className="text-xs font-mono text-slate-700">CA: {CA}</p>
+        </div>
         <div className="flex gap-5 text-sm text-slate-500">
           <a href="#" className="hover:text-[#00e676] transition-colors">Telegram</a>
           <a href="#" className="hover:text-[#00e676] transition-colors">X / Twitter</a>
