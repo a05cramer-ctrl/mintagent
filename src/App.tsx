@@ -145,7 +145,7 @@ function Hero() {
         <div className="flex flex-wrap items-center justify-center gap-4">
           <a href="#activate" className="btn-primary text-base">Activate MINTA</a>
           <a href="#how-it-works" className="btn-outline text-base">View Dashboard</a>
-          <a href="#" className="btn-primary text-base flex items-center gap-2">
+          <a href="https://x.com/MintA78482" target="_blank" rel="noopener noreferrer" className="btn-primary text-base flex items-center gap-2">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.629L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
             Twitter
           </a>
@@ -436,7 +436,7 @@ function Community() {
           </p>
           <div className="flex flex-wrap justify-center gap-4" id="activate">
             <a href="#" className="btn-primary text-base">Join Telegram</a>
-            <a href="#" className="btn-outline text-base">Follow on X</a>
+            <a href="https://x.com/MintA78482" target="_blank" rel="noopener noreferrer" className="btn-outline text-base">Follow on X</a>
           </div>
 
           {/* live community stats */}
@@ -476,7 +476,7 @@ function Footer() {
         </div>
         <div className="flex gap-5 text-sm text-slate-500">
           <a href="#" className="hover:text-[#00e676] transition-colors">Telegram</a>
-          <a href="#" className="hover:text-[#00e676] transition-colors">X / Twitter</a>
+          <a href="https://x.com/MintA78482" target="_blank" rel="noopener noreferrer" className="hover:text-[#00e676] transition-colors">X / Twitter</a>
           <a href="#" className="hover:text-[#00e676] transition-colors">Docs</a>
         </div>
       </div>
